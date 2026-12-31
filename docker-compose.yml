@@ -1,0 +1,53 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: optimstock-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: optimstock
+      MYSQL_USER: optimstock_user
+      MYSQL_PASSWORD: optimstock_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: optimstock-backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env.example
+
+  frontend:
+    build: ./frontend
+    container_name: optimstock-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./frontend/.env.example
+
+  python-services:
+    build: ./python-services
+    container_name: optimstock-python
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+
+  sonarqube:
+    image: sonarqube:lts-community
+    container_name: optimstock-sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+
+volumes:
+  mysql_data:

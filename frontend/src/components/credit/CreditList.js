@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MessageCircle, FileText, QrCode, Plus } from 'lucide-react';
 import './Credit.css';
 
 const INITIAL_SALAF = [
@@ -148,15 +149,19 @@ export default function CreditList() {
                   type="button"
                   className="btn-whatsapp"
                   onClick={() => handleWhatsApp(client)}
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
                 >
-                  💬 Rappeler WhatsApp
+                  <MessageCircle size={15} />
+                  <span>Rappeler WhatsApp</span>
                 </button>
                 <button
                   type="button"
                   className="btn-history"
                   onClick={() => setSelectedHistory(client)}
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
                 >
-                  📄 Voir Historique
+                  <FileText size={15} />
+                  <span>Voir Historique</span>
                 </button>
               </div>
             </div>
@@ -182,8 +187,10 @@ export default function CreditList() {
                 type="button"
                 className="btn-generate-qr"
                 onClick={() => setSelectedQr(item)}
+                style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
               >
-                🧾 Générer Reçu QR
+                <QrCode size={16} />
+                <span>Générer Reçu QR</span>
               </button>
             </div>
           ))}
@@ -194,8 +201,10 @@ export default function CreditList() {
         type="button"
         className="btn-add-credit"
         onClick={() => setShowAddModal(true)}
+        style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
       >
-        + Salaf Jdid / + Amana Jdida
+        <Plus size={18} />
+        <span>Salaf Jdid / Amana Jdida</span>
       </button>
 
       {selectedHistory && (
@@ -287,7 +296,7 @@ export default function CreditList() {
       {showAddModal && (
         <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h3>{tab === 'salaf' ? '+ Salaf Jdid' : '+ Amana Jdida'}</h3>
+            <h3>{tab === 'salaf' ? 'Salaf Jdid' : 'Amana Jdida'}</h3>
             <form onSubmit={handleAddEntry}>
               <input
                 type="text"
@@ -327,7 +336,7 @@ export default function CreditList() {
                   className="btn-outline"
                   onClick={() => setShowAddModal(false)}
                 >
-                  Annuler
+                  Fermer
                 </button>
               </div>
             </form>

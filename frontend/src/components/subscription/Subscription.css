@@ -1,0 +1,242 @@
+.sub-page {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+  min-height: 0;
+}
+
+.sub-header {
+  background-color: var(--primary-green);
+  color: var(--white);
+  padding: 16px 14px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.sub-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.sub-header p {
+  font-size: 11px;
+  opacity: 0.9;
+  margin: 4px 0 0;
+}
+
+.sub-toast {
+  background: var(--primary-green-light);
+  color: var(--primary-green);
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.sub-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sub-tab {
+  flex: 1;
+  background: var(--white);
+  color: var(--text-muted);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sub-tab.active {
+  background-color: var(--primary-green);
+  color: var(--white);
+  border-color: var(--primary-green);
+}
+
+.plans-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.plan-card {
+  background: var(--white);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 13px;
+  box-shadow: var(--shadow);
+}
+
+.plan-card.current {
+  border-color: var(--primary-green);
+  background: #f0fdf4;
+}
+
+.plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.plan-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-right: 6px;
+}
+
+.plan-badge-pop {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.plan-price strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+.plan-price span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dark);
+}
+
+.btn-plan {
+  width: 100%;
+  background: var(--white);
+  color: var(--primary-green);
+  border: 1.5px solid var(--primary-green);
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-plan.active {
+  background: var(--primary-green);
+  color: var(--white);
+}
+
+.team-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.btn-add-member {
+  width: 100%;
+  background: var(--primary-green);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  padding: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.team-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-card {
+  background: var(--white);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.team-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-green-light);
+  color: var(--primary-green);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-left strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.team-left small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn-remove-member {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -31,7 +31,8 @@ body {
 .mobile-container {
   width: 400px;
   max-width: 100%;
-  min-height: 760px; 
+  height: 760px;      /* <-- remplacé min-height par height fixe */
+  max-height: 760px;  /* <-- empêche la boîte de s'agrandir */
   background-color: var(--bg-app);
   position: relative;
   display: flex;
@@ -40,7 +41,7 @@ body {
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   margin: 20px auto;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .header-green {
@@ -112,6 +113,104 @@ body {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  flex: 1;
+}
+
+button {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: #10b981 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  background-color: #064e3b !important;
+  box-shadow: 0 2px 6px rgba(10, 77, 60, 0.25);
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp-mini:hover {
+  background-color: #128c7e !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+
+.link-register:hover,
+.link-login:hover,
+.see-all-btn:hover {
+  background-color: transparent !important;
+  color: #10b981 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.nav-item:hover {
+  background-color: var(--primary-green-light) !important;
+  color: var(--primary-green) !important;
+  box-shadow: none !important;
+  transform: translateY(-1px);
+}
+
+/* Modale pop-up centrée */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 360px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: var(--white, #ffffff);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-green, #0a4d3c);
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.modal-input:focus {
+  border-color: var(--primary-green, #0a4d3c);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.modal-actions button {
   flex: 1;
 }
 

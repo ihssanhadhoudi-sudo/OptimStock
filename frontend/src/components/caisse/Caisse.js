@@ -1,269 +1,248 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import {
+  ScanBarcode,
+  ShoppingCart,
+  Trash2,
+  Plus,
+  Minus,
+  Percent,
+  ReceiptText,
+  Printer,
+  Droplets,
+  Package,
+  Leaf,
+  Milk,
+  Wheat,
+  Coffee,
+} from 'lucide-react';
 import './Caisse.css';
 
 const PRODUCTS = [
-  { id: 1, name: 'Huile', price: 25, icon: '🫗', code: '61110001' },
-  { id: 2, name: 'Sucre', price: 14, icon: '🍚', code: '61110002' },
-  { id: 3, name: 'Thé', price: 32, icon: '🍵', code: '61110003' },
-  { id: 4, name: 'Lait', price: 12, icon: '🥛', code: '61110004' },
-  { id: 5, name: 'Farine', price: 18, icon: '🌾', code: '61110005' },
-  { id: 6, name: 'Café', price: 28, icon: '☕', code: '61110006' },
+  { id: 1, name: 'Huile 1L', price: 25, category: 'huile' },
+  { id: 2, name: 'Sucre 1kg', price: 14, category: 'sucre' },
+  { id: 3, name: 'Thé Vert', price: 32, category: 'the' },
+  { id: 4, name: 'Lait UHT', price: 12, category: 'lait' },
+  { id: 5, name: 'Farine 1kg', price: 18, category: 'farine' },
+  { id: 6, name: 'Café Moulu', price: 28, category: 'cafe' },
 ];
 
+function getProductIcon(category) {
+  switch (category) {
+    case 'huile':
+      return <Droplets size={18} color="#0a4d3c" />;
+    case 'the':
+      return <Leaf size={18} color="#0a4d3c" />;
+    case 'lait':
+      return <Milk size={18} color="#0a4d3c" />;
+    case 'farine':
+      return <Wheat size={18} color="#0a4d3c" />;
+    case 'cafe':
+      return <Coffee size={18} color="#0a4d3c" />;
+    default:
+      return <Package size={18} color="#0a4d3c" />;
+  }
+}
+
 export default function Caisse() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
 
-  const [cart, setCart] = useState(PRODUCTS);
-  const [payment, setPayment] = useState('cash');
-  const [showAllProducts, setShowAllProducts] = useState(false);
-  const [showScanner, setShowScanner] = useState(false);
-  const [scanCode, setScanCode] = useState('');
+  const [cart, setCart] = useState([]);
+  const [discountApplied, setDiscountApplied] = useState(false);
   const [showInvoice, setShowInvoice] = useState(false);
-  const [lastSale, setLastSale] = useState(null);
-
-  const visibleProducts = showAllProducts ? PRODUCTS : PRODUCTS.slice(0, 4);
 
   const addToCart = (product) => {
-    setCart([...cart, product]);
-  };
-
-  const removeFromCart = (indexToRemove) => {
-    setCart(cart.filter((_, idx) => idx !== indexToRemove));
-  };
-
-  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  const discount = payment === 'family' ? Math.round(subtotal * 0.1) : 0;
-  const total = subtotal - discount;
-
-  const handleScanAdd = (e) => {
-    e.preventDefault();
-    const found =
-      PRODUCTS.find((p) => p.code === scanCode.trim()) || PRODUCTS[0];
-    addToCart(found);
-    setScanCode('');
-    setShowScanner(false);
-  };
-
-  const handleValidate = () => {
-    setLastSale({
-      items: [...cart],
-      subtotal,
-      discount,
-      total,
-      payment,
-      date: new Date().toLocaleString(),
+    setCart((prev) => {
+      const existing = prev.find((item) => item.id === product.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+        );
+      }
+      return [...prev, { ...product, qty: 1 }];
     });
-    setShowInvoice(true);
-    setCart([]);
   };
 
-  const paymentLabel =
-    payment === 'cash'
-      ? t('caisse.cash')
-      : payment === 'credit'
-      ? t('caisse.credit')
-      : t('caisse.family');
+  const updateQty = (id, delta) => {
+    setCart((prev) =>
+      prev
+        .map((item) =>
+          item.id === id ? { ...item, qty: item.qty + delta } : item
+        )
+        .filter((item) => item.qty > 0)
+    );
+  };
+
+  const handleScanSimulate = () => {
+    const randomProduct = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+    addToCart(randomProduct);
+  };
+
+  const clearCart = () => {
+    setCart([]);
+    setDiscountApplied(false);
+  };
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const discount = discountApplied ? subtotal * 0.1 : 0;
+  const total = subtotal - discount;
 
   return (
     <div className="caisse-page" dir={isRTL ? 'rtl' : 'ltr'}>
       <div className="caisse-header">
-        <div className="offline-pill">
-          <span>⟳</span> {t('caisse.offline')}
-        </div>
-        <div className="caisse-title-row">
-          <div>
-            <h2>OptimStock</h2>
-            <p>{t('caisse.subtitle')}</p>
-          </div>
-          <div className="caisse-avatar">👤</div>
-        </div>
+        <h2>{isRTL ? 'الصندوق (POS)' : 'Caisse (POS)'}</h2>
         <button
           type="button"
           className="btn-scan"
-          onClick={() => setShowScanner(true)}
+          onClick={handleScanSimulate}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
         >
-          <span>║█║</span> {t('caisse.scan')}
+          <ScanBarcode size={18} />
+          <span>{isRTL ? 'سكان' : 'Scanner'}</span>
         </button>
       </div>
 
-      <div className="caisse-section">
-        <div className="section-header">
-          <h4 className="section-title">{t('caisse.products')}</h4>
+      <div className="caisse-catalog">
+        {PRODUCTS.map((p) => (
           <button
+            key={p.id}
             type="button"
-            className="see-all-btn"
-            onClick={() => setShowAllProducts(!showAllProducts)}
+            className="catalog-card"
+            onClick={() => addToCart(p)}
           >
-            {showAllProducts ? 'Réduire ▲' : t('caisse.seeAll')}
+            <div className="catalog-icon">{getProductIcon(p.category)}</div>
+            <strong>{p.name}</strong>
+            <span>{p.price} DH</span>
           </button>
-        </div>
-
-        <div className="products-grid">
-          {visibleProducts.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className="product-tile"
-              onClick={() => addToCart(p)}
-            >
-              <span className="product-icon">{p.icon}</span>
-              <strong>{p.name}</strong>
-              <span className="product-price">{p.price} DH</span>
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
 
-      <div className="cart-box">
-        <span className="cart-icon">🧺</span>
-        <div className="cart-details">
-          <strong>
-            {t('caisse.cart')} ({cart.length})
-          </strong>
-          {cart.length === 0 ? (
-            <p>{t('caisse.empty')}</p>
-          ) : (
-            <>
-              <p className="cart-total-line">
-                {t('caisse.total')} : <strong>{total} DH</strong>
-                {discount > 0 && ` (Remise -${discount} DH)`}
-              </p>
-              <div className="cart-items-chips">
-                {cart.map((item, idx) => (
-                  <span key={idx} className="cart-chip">
-                    {item.name} {item.price}
-                    <button
-                      type="button"
-                      className="chip-remove"
-                      onClick={() => removeFromCart(idx)}
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
-            </>
+      <div className="caisse-cart">
+        <div className="cart-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <ShoppingCart size={18} color="#0a4d3c" />
+            <strong>
+              {isRTL ? 'السلة' : 'Panier'} ({cart.reduce((s, i) => s + i.qty, 0)})
+            </strong>
+          </div>
+          {cart.length > 0 && (
+            <button type="button" className="btn-clear-cart" onClick={clearCart}>
+              <Trash2 size={15} />
+            </button>
           )}
         </div>
-      </div>
 
-      <div className="caisse-section">
-        <h4 className="section-title">{t('caisse.payment')}</h4>
-        <div className="payment-row">
-          <button
-            type="button"
-            className={payment === 'cash' ? 'pay-btn active' : 'pay-btn'}
-            onClick={() => setPayment('cash')}
-          >
-            {t('caisse.cash')}
-          </button>
-          <button
-            type="button"
-            className={payment === 'credit' ? 'pay-btn active' : 'pay-btn'}
-            onClick={() => setPayment('credit')}
-          >
-            {t('caisse.credit')}
-          </button>
-          <button
-            type="button"
-            className={payment === 'family' ? 'pay-btn active' : 'pay-btn'}
-            onClick={() => setPayment('family')}
-          >
-            {t('caisse.family')}
-          </button>
-        </div>
-
-        <div className="payment-info">
-          {payment === 'cash' && `Paiement immédiat : ${total} DH en espèces`}
-          {payment === 'credit' &&
-            `À enregistrer en Salaf (Crédit client) : ${total} DH`}
-          {payment === 'family' &&
-            `Remise -10% appliquée : -${discount} DH (Total : ${total} DH)`}
-        </div>
-      </div>
-
-      <button
-        type="button"
-        className="btn-validate"
-        onClick={handleValidate}
-        disabled={cart.length === 0}
-      >
-        📄 {t('caisse.validate')}
-      </button>
-
-      {showScanner && (
-        <div className="modal-overlay" onClick={() => setShowScanner(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h3>Scanner Code-barres</h3>
-            <div className="scanner-preview">
-              <div className="scanner-line" />
-              <p>Caméra prête (Mode simulation)</p>
-            </div>
-            <form onSubmit={handleScanAdd}>
-              <input
-                type="text"
-                className="modal-input"
-                placeholder="Ex: 61110001 (Huile), 61110002 (Sucre)"
-                value={scanCode}
-                onChange={(e) => setScanCode(e.target.value)}
-              />
-              <div className="modal-actions">
-                <button type="submit" className="btn-primary">
-                  Ajouter au panier
-                </button>
-                <button
-                  type="button"
-                  className="btn-outline"
-                  onClick={() => setShowScanner(false)}
-                >
-                  Fermer
-                </button>
+        <div className="cart-items">
+          {cart.length === 0 ? (
+            <p className="cart-empty">
+              {isRTL ? 'السلة خاوية، اختار منتج' : 'Panier vide — sélectionnez un produit'}
+            </p>
+          ) : (
+            cart.map((item) => (
+              <div key={item.id} className="cart-row">
+                <div>
+                  <strong>{item.name}</strong>
+                  <small>{item.price} DH</small>
+                </div>
+                <div className="cart-qty-controls">
+                  <button type="button" onClick={() => updateQty(item.id, -1)}>
+                    <Minus size={14} />
+                  </button>
+                  <span>{item.qty}</span>
+                  <button type="button" onClick={() => updateQty(item.id, 1)}>
+                    <Plus size={14} />
+                  </button>
+                </div>
               </div>
-            </form>
-          </div>
+            ))
+          )}
         </div>
-      )}
 
-      {showInvoice && lastSale && (
+        <div className="cart-summary">
+          <div className="summary-actions">
+            <button
+              type="button"
+              className={`btn-discount ${discountApplied ? 'active' : ''}`}
+              onClick={() => setDiscountApplied(!discountApplied)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            >
+              <Percent size={14} />
+              <span>{isRTL ? 'تخفيض -10%' : 'Remise -10%'}</span>
+            </button>
+          </div>
+
+          <div className="summary-total">
+            <span>{isRTL ? 'المجموع:' : 'Total :'}</span>
+            <strong>{total.toFixed(2)} DH</strong>
+          </div>
+
+          <button
+            type="button"
+            className="btn-checkout"
+            disabled={cart.length === 0}
+            onClick={() => setShowInvoice(true)}
+            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+          >
+            <ReceiptText size={18} />
+            <span>{isRTL ? 'إصدار الفاتورة' : 'Encaisser / Facture'}</span>
+          </button>
+        </div>
+      </div>
+
+      {showInvoice && (
         <div className="modal-overlay" onClick={() => setShowInvoice(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h3>🧾 Facture OptimStock</h3>
-            <p className="invoice-date">{lastSale.date}</p>
-            <div className="invoice-items">
-              {lastSale.items.map((item, idx) => (
-                <div key={idx} className="invoice-row">
-                  <span>{item.name}</span>
-                  <span>{item.price} DH</span>
+          <div
+            className="modal-card printable-receipt"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 style={{ textAlign: 'center', color: '#0a4d3c', marginBottom: '4px' }}>
+              Facture — OptimStock
+            </h3>
+            <p style={{ textAlign: 'center', fontSize: '11px', color: '#64748b', marginBottom: '12px' }}>
+              Magasin Derb-Omar • Casablanca
+            </p>
+
+            <div className="invoice-lines">
+              {cart.map((item) => (
+                <div key={item.id} className="invoice-row">
+                  <span>
+                    {item.qty}x {item.name}
+                  </span>
+                  <strong>{(item.price * item.qty).toFixed(2)} DH</strong>
                 </div>
               ))}
-              {lastSale.discount > 0 && (
-                <div className="invoice-row discount">
-                  <span>Remise Famille (-10%)</span>
-                  <span>-{lastSale.discount} DH</span>
-                </div>
-              )}
-              <div className="invoice-row total">
-                <strong>Total</strong>
-                <strong>{lastSale.total} DH</strong>
-              </div>
             </div>
-            <p className="invoice-pay">
-              Mode : <strong>{paymentLabel}</strong>
-            </p>
-            <div className="modal-actions">
+
+            {discountApplied && (
+              <div className="invoice-row" style={{ color: '#0a4d3c' }}>
+                <span>Remise (-10%)</span>
+                <strong>-{discount.toFixed(2)} DH</strong>
+              </div>
+            )}
+
+            <div className="invoice-total">
+              <span>Total</span>
+              <strong>{total.toFixed(2)} DH</strong>
+            </div>
+
+            <div className="modal-actions no-print">
               <button
                 type="button"
                 className="btn-primary"
                 onClick={() => window.print()}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
-                Imprimer / PDF
+                <Printer size={16} />
+                <span>Imprimer / PDF</span>
               </button>
               <button
                 type="button"
                 className="btn-outline"
-                onClick={() => setShowInvoice(false)}
+                onClick={() => {
+                  setShowInvoice(false);
+                  clearCart();
+                }}
               >
                 Fermer
               </button>

@@ -97,5 +97,24 @@
     "loginLink": "Se connecter",
     "terms": "En continuant, vous acceptez nos Conditions et Politique de confidentialité.",
     "error": "Veuillez remplir tous les champs obligatoires."
+  },
+  "menu": {
+    "title": "OptimStock Menu Plus",
+    "subtitle": "Services & Paramètres",
+    "quickAccess": "Accès rapide",
+    "omar": "Assistant Omar",
+    "daman": "Daman & Caisse",
+    "credit": "Salaf / Crédit",
+    "prediction": "Prédiction Semaine Prochaine",
+    "subscriptions": "Abonnements et Équipe",
+    "superAdmin": "Super Admin OptimStock",
+    "suppliers": "Fournisseurs",
+    "multiStore": "Multi-dépôt",
+    "marketplace": "Marketplace B2B",
+    "settings": "Paramètres",
+    "language": "Langue Français / العربية",
+    "help": "Aide",
+    "logout": "Déconnexion",
+    "comingSoon": "Module bientôt disponible"
   }
 }

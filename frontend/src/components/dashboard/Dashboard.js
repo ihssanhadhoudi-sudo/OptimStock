@@ -1,10 +1,24 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import {
+  AlertTriangle,
+  Clock,
+  MessageCircle,
+  Crown,
+  ChevronRight,
+  ChevronLeft,
+  Globe,
+} from 'lucide-react';
 import './Dashboard.css';
 
 export default function Dashboard({ onNavigate }) {
   const { i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
+  const ArrowIcon = isRTL ? ChevronLeft : ChevronRight;
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(i18n.language === 'ar' ? 'fr' : 'ar');
+  };
 
   const handleWhatsApp = () => {
     window.open(
@@ -25,7 +39,18 @@ export default function Dashboard({ onNavigate }) {
           </p>
           <h3>{isRTL ? 'محل درب عمر' : 'Magasin Derb-Omar'}</h3>
         </div>
-        <div className="dashboard-avatar">H</div>
+        <div className="dashboard-header-actions">
+          <button
+            type="button"
+            className="dashboard-lang-btn"
+            onClick={toggleLanguage}
+            aria-label="Changer la langue"
+          >
+            <Globe size={15} />
+            <span>{isRTL ? 'FR' : 'AR'}</span>
+          </button>
+          <div className="dashboard-avatar">H</div>
+        </div>
       </div>
 
       <div className="profit-card">
@@ -57,7 +82,9 @@ export default function Dashboard({ onNavigate }) {
         <h4>{isRTL ? 'تنبيهات' : 'Alertes'}</h4>
         <div className="alert-card">
           <div className="alert-item">
-            <span className="alert-icon">⚠️</span>
+            <span className="alert-icon">
+              <AlertTriangle size={18} color="#92400e" />
+            </span>
             <div>
               <strong>
                 {isRTL ? '3 منتجات سالاو من السطوك' : '3 produits en rupture'}
@@ -70,7 +97,9 @@ export default function Dashboard({ onNavigate }) {
             </div>
           </div>
           <div className="alert-item">
-            <span className="alert-icon">🕒</span>
+            <span className="alert-icon">
+              <Clock size={18} color="#92400e" />
+            </span>
             <div>
               <strong>
                 {isRTL
@@ -113,10 +142,36 @@ export default function Dashboard({ onNavigate }) {
             type="button"
             className="btn-whatsapp-mini"
             onClick={handleWhatsApp}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
           >
-            {isRTL ? 'فكّرو واتساب' : 'Rappeler WhatsApp'}
+            <MessageCircle size={14} />
+            <span>{isRTL ? 'فكّرو واتساب' : 'Rappeler WhatsApp'}</span>
           </button>
         </div>
+      </div>
+
+      {/* Nouvelle carte Abonnements & Équipe */}
+      <div className="dashboard-section">
+        <button
+          type="button"
+          className="sub-shortcut-card"
+          onClick={() => onNavigate && onNavigate('subscription')}
+        >
+          <div className="sub-shortcut-left">
+            <div className="sub-shortcut-icon">
+              <Crown size={20} color="#0a4d3c" />
+            </div>
+            <div>
+              <strong>
+                {isRTL ? 'الاشتراكات والفريق' : 'Abonnements et Équipe'}
+              </strong>
+              <p>
+                {isRTL ? 'الباقة الحالية: PRO • 199 DH' : 'Offre actuelle : PRO • 199 DH/mois'}
+              </p>
+            </div>
+          </div>
+          <ArrowIcon size={18} color="#0a4d3c" />
+        </button>
       </div>
     </div>
   );

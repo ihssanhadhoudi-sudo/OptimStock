@@ -7,13 +7,16 @@ import Caisse from './components/caisse/Caisse';
 import CreditList from './components/credit/CreditList';
 import DamanForm from './components/daman/DamanForm';
 import ChatWindow from './components/omar/ChatWindow';
+import Prediction from './components/prediction/Prediction';
+import Subscription from './components/subscription/Subscription';
+import SuperAdmin from './components/admin/SuperAdmin';
+import MenuPlus from './components/menu/MenuPlus';
 import BottomNav from './components/common/BottomNav';
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [authView, setAuthView] = useState('login'); 
+  const [authView, setAuthView] = useState('login');
   const [activeTab, setActiveTab] = useState('accueil');
-  const [showPlusMenu, setShowPlusMenu] = useState(false);
 
   if (!isLoggedIn) {
     if (authView === 'register') {
@@ -32,56 +35,36 @@ export default function App() {
     );
   }
 
-  const handleNavChange = (tab) => {
-    if (tab === 'plus') {
-      setShowPlusMenu(!showPlusMenu);
-    } else {
-      setActiveTab(tab);
-      setShowPlusMenu(false);
-    }
-  };
-
-  const openFromMenu = (page) => {
-    setActiveTab(page);
-    setShowPlusMenu(false);
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setAuthView('login');
+    setActiveTab('accueil');
   };
 
   return (
     <div className="mobile-container">
-      {activeTab === 'accueil' && <Dashboard onNavigate={handleNavChange} />}
+      {activeTab === 'accueil' && <Dashboard onNavigate={setActiveTab} />}
       {activeTab === 'stock' && <Stock />}
       {activeTab === 'caisse' && <Caisse />}
       {activeTab === 'credit' && <CreditList />}
       {activeTab === 'daman' && <DamanForm />}
       {activeTab === 'omar' && <ChatWindow />}
-
-      {showPlusMenu && (
-        <div
-          className="plus-menu-overlay"
-          onClick={() => setShowPlusMenu(false)}
-        >
-          <div
-            className="plus-menu-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button type="button" onClick={() => openFromMenu('omar')}>
-              🤖 Assistant Omar
-            </button>
-            <button type="button" onClick={() => openFromMenu('daman')}>
-              🧾 Daman &amp; Caisse
-            </button>
-            <button type="button" onClick={() => openFromMenu('credit')}>
-              🤝 Salaf / Crédit
-            </button>
-          </div>
-        </div>
+      {activeTab === 'prediction' && <Prediction onNavigate={setActiveTab} />}
+      {activeTab === 'subscription' && <Subscription />}
+      {activeTab === 'admin' && <SuperAdmin />}
+      {activeTab === 'plus' && (
+        <MenuPlus onNavigate={setActiveTab} onLogout={handleLogout} />
       )}
 
       <BottomNav
         activeTab={
-          activeTab === 'daman' || activeTab === 'omar' ? 'plus' : activeTab
+          ['daman', 'omar', 'prediction', 'admin'].includes(activeTab)
+            ? 'plus'
+            : activeTab === 'subscription'
+            ? 'accueil'
+            : activeTab
         }
-        setActiveTab={handleNavChange}
+        setActiveTab={setActiveTab}
       />
     </div>
   );
